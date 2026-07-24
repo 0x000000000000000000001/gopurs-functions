@@ -1,4 +1,4 @@
-package Data_Function_Uncurried
+
 
 import "gopurs/output/gopurs_runtime"
 
@@ -87,3 +87,6 @@ var MkFn7 = mkMkFn(7)
 var MkFn8 = mkMkFn(8)
 var MkFn9 = mkMkFn(9)
 var MkFn10 = mkMkFn(10)
+
+var MkFn0 = gopurs_runtime.Func(func(f gopurs_runtime.Value) gopurs_runtime.Value { return f })
+var RunFn0 = gopurs_runtime.Func(func(f gopurs_runtime.Value) gopurs_runtime.Value { return gopurs_runtime.Apply(f, gopurs_runtime.Value{}) })
