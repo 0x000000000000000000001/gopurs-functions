@@ -5,10 +5,13 @@ import Prelude
 import Effect (Effect)
 import Effect.Console (log)
 import Test.Assert (assert)
-import Data.Function.Uncurried (Fn0, Fn2, Fn3, Fn4, Fn5, Fn6, Fn7, Fn8, Fn9, Fn10, mkFn0, mkFn2, mkFn3, mkFn4, mkFn5, mkFn6, mkFn7, mkFn8, mkFn9, mkFn10, runFn0, runFn2, runFn3, runFn4, runFn5, runFn6, runFn7, runFn8, runFn9, runFn10)
+import Data.Function.Uncurried (Fn0, Fn1, Fn2, Fn3, Fn4, Fn5, Fn6, Fn7, Fn8, Fn9, Fn10, mkFn0, mkFn1, mkFn2, mkFn3, mkFn4, mkFn5, mkFn6, mkFn7, mkFn8, mkFn9, mkFn10, runFn0, runFn1, runFn2, runFn3, runFn4, runFn5, runFn6, runFn7, runFn8, runFn9, runFn10)
 
 myFn0 :: Fn0 Int
 myFn0 = mkFn0 \_ -> 42
+
+myFn1 :: Fn1 Int Int
+myFn1 = mkFn1 \a -> a + 1
 
 myFn2 :: Fn2 Int Int Int
 myFn2 = mkFn2 \a b -> a + b
@@ -41,6 +44,9 @@ main :: Effect Unit
 main = do
   log "Testing Fn0..."
   assert $ runFn0 myFn0 == 42
+  
+  log "Testing Fn1..."
+  assert $ runFn1 myFn1 1 == 2
   
   log "Testing Fn2..."
   assert $ runFn2 myFn2 1 2 == 3
