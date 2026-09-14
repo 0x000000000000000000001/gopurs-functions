@@ -676,9 +676,6 @@
       },
       "prelude": {
         "path": "../gopurs-prelude"
-      },
-      "safe-coerce": {
-        "path": "../gopurs-safe-coerce"
       }
     }
   },

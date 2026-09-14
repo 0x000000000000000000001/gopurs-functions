@@ -22,5 +22,3 @@ workspace:
       path: "../gopurs-assert"
     console:
       path: "../gopurs-console"
-    safe-coerce:
-      path: "../gopurs-safe-coerce"
