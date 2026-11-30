@@ -1,7 +1,8 @@
+package Data_Function_Uncurried
 
+import "gopurs/output/gopurs_runtime"
 
-
-func identity(fn any) any {
+func identity(fn gopurs_runtime.Value) gopurs_runtime.Value {
 	return fn
 }
 
@@ -25,10 +26,10 @@ var MkFn8 = identity
 var MkFn9 = identity
 var MkFn10 = identity
 
-func MkFn0(f any) any {
+func MkFn0(f gopurs_runtime.Value) gopurs_runtime.Value {
 	return f
 }
 
-func RunFn0(f func(any) any) any {
-	return f(nil)
+func RunFn0(f gopurs_runtime.Value) gopurs_runtime.Value {
+	return gopurs_runtime.Apply(f, gopurs_runtime.Value{})
 }
